@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROI Solution Partner — Holded</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f4f0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .slide { background: #fff; border-radius: 20px; width: 100%; max-width: 1100px; padding: 44px 52px; box-shadow: 0 2px 40px rgba(0,0,0,0.08); }
+
+  .header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 32px; }
+  .header h1 { font-size: 25px; font-weight: 600; color: #1a1a1a; line-height: 1.2; }
+  .header p { font-size: 13px; color: #999; margin-top: 5px; }
+  .logos { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+  .logo-holded { font-size: 22px; font-weight: 700; color: #1e2235; letter-spacing: -0.5px; }
+  .divider-logo { width: 1px; height: 26px; background: #e0e0e0; }
+  .partner-badge { font-size: 11px; font-weight: 500; color: #666; background: #f5f4f0; padding: 5px 12px; border-radius: 20px; }
+
+  .body { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; }
+
+  .sec-title { font-size: 10px; font-weight: 600; color: #bbb; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+  .block { background: #f9f9f7; border-radius: 14px; padding: 18px 20px; }
+
+  .sl-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .sl-row:last-child { margin-bottom: 0; }
+  .sl-row label { font-size: 12px; color: #666; min-width: 160px; }
+  .sl-row input[type=range] { flex: 1; accent-color: #ff4f4f; }
+  .sl-val { font-size: 13px; font-weight: 600; color: #1a1a1a; min-width: 64px; text-align: right; }
+
+  /* Services */
+  .svc-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+  .svc-card { background: #f9f9f7; border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; }
+  .svc-name-input {
+    flex: 1; font-size: 12px; font-weight: 500; color: #1a1a1a;
+    border: none; background: transparent; outline: none;
+    border-bottom: 1px dashed #ddd; padding-bottom: 2px;
+    min-width: 0;
+  }
+  .svc-name-input:focus { border-bottom-color: #ff4f4f; }
+  .svc-price-wrap { display: flex; align-items: center; gap: 4px; }
+  .svc-price-wrap span { font-size: 12px; color: #aaa; }
+  .price-input {
+    width: 72px; font-size: 12px; font-weight: 500;
+    border: 1px solid #e5e5e5; border-radius: 8px;
+    padding: 4px 7px; background: #fff; color: #1a1a1a; text-align: right;
+  }
+  .price-input:focus { outline: none; border-color: #ff4f4f; }
+  .counter { display: flex; align-items: center; gap: 6px; }
+  .counter button {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 1px solid #e0e0e0; background: #fff;
+    cursor: pointer; font-size: 15px; color: #555;
+    display: flex; align-items: center; justify-content: center; line-height: 1;
+    flex-shrink: 0;
+  }
+  .counter button:hover { background: #f0f0f0; }
+  .counter span { font-size: 13px; font-weight: 600; min-width: 18px; text-align: center; color: #1a1a1a; }
+  .del-btn {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: none; background: transparent; cursor: pointer;
+    color: #ccc; font-size: 16px; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: color 0.15s;
+  }
+  .del-btn:hover { color: #ff4f4f; }
+  .add-btn {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: #ff4f4f; font-weight: 500;
+    background: none; border: 1.5px dashed #ffb3b3; border-radius: 10px;
+    padding: 9px 14px; cursor: pointer; width: 100%; justify-content: center;
+    transition: background 0.15s;
+  }
+  .add-btn:hover { background: #fff5f5; }
+
+  /* Results */
+  .results { display: flex; flex-direction: column; gap: 14px; }
+  .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .metric { background: #f9f9f7; border-radius: 14px; padding: 15px 17px; }
+  .metric.hi { background: #ff4f4f; }
+  .metric-label { font-size: 11px; color: #999; margin-bottom: 4px; }
+  .metric.hi .metric-label { color: rgba(255,255,255,0.7); }
+  .metric-value { font-size: 22px; font-weight: 700; color: #1a1a1a; }
+  .metric.hi .metric-value { color: #fff; }
+  .metric-sub { font-size: 11px; color: #bbb; margin-top: 3px; }
+  .metric.hi .metric-sub { color: rgba(255,255,255,0.6); }
+
+  .bk-block { background: #f9f9f7; border-radius: 14px; padding: 16px 18px; flex: 1; }
+  .bk-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #efefed; font-size: 12px; color: #666; }
+  .bk-row:last-child { border-bottom: none; }
+  .bk-row.total { color: #1a1a1a; font-weight: 600; font-size: 13px; padding-top: 10px; margin-top: 2px; border-top: 1px solid #e0e0e0; border-bottom: none; }
+  .bk-right { display: flex; align-items: center; gap: 10px; }
+  .bk-bar { width: 60px; height: 5px; background: #e8e8e5; border-radius: 3px; overflow: hidden; }
+  .bk-fill { height: 100%; border-radius: 3px; background: #ff4f4f; }
+  .bk-fill.comm { background: #1a1a1a; }
+  .bk-amt { font-weight: 500; color: #1a1a1a; min-width: 84px; text-align: right; }
+  .bk-row.total .bk-amt { font-weight: 700; }
+
+  .tier-row { display: flex; align-items: center; gap: 10px; }
+  .tier-badge { font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
+  .t-starter { background: #f0f0f0; color: #666; }
+  .t-silver { background: #e8e8e8; color: #444; }
+  .t-gold { background: #FEF3CD; color: #7a5900; }
+  .t-platinum { background: #EDE9FE; color: #4c1d95; }
+  .tier-info { font-size: 11px; color: #aaa; }
+
+  @media (max-width: 800px) { .body { grid-template-columns: 1fr; } .slide { padding: 28px 20px; } }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="header">
+    <div>
+      <h1>¿Cuánto puede ganar un Solution Partner?</h1>
+      <p>Ajusta los parámetros según tu negocio y calcula tu rentabilidad real</p>
+    </div>
+    <div class="logos">
+      <div class="logo-holded">holded</div>
+      <div class="divider-logo"></div>
+      <div class="partner-badge">Solution Partner</div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- LEFT -->
+    <div style="display:flex;flex-direction:column;gap:18px;">
+
+      <div>
+        <div class="sec-title">Cartera de clientes</div>
+        <div class="block">
+          <div class="sl-row">
+            <label>Número de clientes</label>
+            <input type="range" min="1" max="300" step="1" value="10" id="sl-clients" oninput="calc()">
+            <span class="sl-val" id="out-clients">10</span>
+          </div>
+          <div class="sl-row">
+            <label>Ticket medio (€/mes)</label>
+            <input type="range" min="15" max="200" step="1" value="86" id="sl-ticket" oninput="calc()">
+            <span class="sl-val" id="out-ticket">86 €</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-title">Servicios de implementación</div>
+        <div class="svc-list" id="svc-list"></div>
+        <button class="add-btn" onclick="addSvc()">+ Añadir servicio</button>
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="results">
+      <div class="metrics-grid" id="metrics-wrap"></div>
+      <div class="bk-block">
+        <div class="sec-title" style="margin-bottom:10px;">Desglose de ingresos anuales</div>
+        <div id="bk-wrap"></div>
+      </div>
+      <div class="tier-row" id="tier-wrap"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  let svcs = [
+    { id: 1, name: 'Análisis previo',      price: 500,  count: 3 },
+    { id: 2, name: 'Carga de datos',        price: 950,  count: 3 },
+    { id: 3, name: 'Config. + Formación',   price: 850,  count: 3 },
+    { id: 4, name: 'Soporte post-arranque', price: 500,  count: 2 },
+  ];
+  let nextId = 5;
+
+  function addSvc() {
+    svcs.push({ id: nextId++, name: 'Nuevo servicio', price: 500, count: 1 });
+    renderSvcs();
+    calc();
+    const inputs = document.querySelectorAll('.svc-name-input');
+    const last = inputs[inputs.length - 1];
+    if (last) { last.focus(); last.select(); }
+  }
+
+  function delSvc(id) {
+    svcs = svcs.filter(s => s.id !== id);
+    renderSvcs();
+    calc();
+  }
+
+  function adj(id, d) {
+    const s = svcs.find(s => s.id === id);
+    if (s) { s.count = Math.max(0, s.count + d); }
+    document.getElementById('cnt-' + id).textContent = s.count;
+    calc();
+  }
+
+  function onName(id, val) {
+    const s = svcs.find(s => s.id === id);
+    if (s) s.name = val;
+    calc();
+  }
+
+  function onPrice(id, val) {
+    const s = svcs.find(s => s.id === id);
+    if (s) s.price = Math.max(0, parseFloat(val) || 0);
+    calc();
+  }
+
+  function renderSvcs() {
+    document.getElementById('svc-list').innerHTML = svcs.map(s => `
+      <div class="svc-card">
+        <input class="svc-name-input" type="text" value="${s.name}" oninput="onName(${s.id}, this.value)" placeholder="Nombre del servicio">
+        <div class="svc-price-wrap">
+          <input class="price-input" type="number" min="0" step="50" value="${s.price}" oninput="onPrice(${s.id}, this.value)">
+          <span>€</span>
+        </div>
+        <div class="counter">
+          <button onclick="adj(${s.id},-1)">−</button>
+          <span id="cnt-${s.id}">${s.count}</span>
+          <button onclick="adj(${s.id},1)">+</button>
+        </div>
+        <button class="del-btn" onclick="delSvc(${s.id})" title="Eliminar">×</button>
+      </div>
+    `).join('');
+  }
+
+  function fmt(n) { return Math.round(n).toLocaleString('es-ES') + ' €'; }
+
+  function calc() {
+    const clients = parseInt(document.getElementById('sl-clients').value);
+    const ticket  = parseInt(document.getElementById('sl-ticket').value);
+    document.getElementById('out-clients').textContent = clients;
+    document.getElementById('out-ticket').textContent  = ticket + ' €';
+
+    const mrr        = clients * ticket;
+    const commPct    = mrr >= 1000 ? 20 : 15;
+    const commAnnual = mrr * commPct / 100 * 12;
+    const svcAnnual  = svcs.reduce((s, v) => s + v.count * v.price, 0);
+    const total      = commAnnual + svcAnnual;
+
+    const tier      = mrr < 600 ? 'Starter' : mrr < 1000 ? 'Silver' : mrr < 4000 ? 'Gold' : 'Platinum';
+    const tierClass = 't-' + tier.toLowerCase();
+
+    document.getElementById('metrics-wrap').innerHTML = [
+      { label: 'MRR cartera',             value: fmt(mrr),        sub: clients + ' clientes × ' + ticket + ' €', hi: false },
+      { label: 'Comisión mensual',         value: fmt(mrr * commPct / 100), sub: commPct + '% — nivel ' + tier,  hi: false },
+      { label: 'Ingresos recurrentes/año', value: fmt(commAnnual), sub: 'comisión × 12 meses',                   hi: false },
+      { label: 'Total ingresos/año',       value: fmt(total),      sub: 'recurrente + servicios',                hi: true  },
+    ].map(m => `<div class="metric${m.hi?' hi':''}">
+      <div class="metric-label">${m.label}</div>
+      <div class="metric-value">${m.value}</div>
+      <div class="metric-sub">${m.sub}</div>
+    </div>`).join('');
+
+    const rows = svcs.filter(s => s.count > 0).map(s => ({ label: s.name + ' (' + s.count + ' proy.)', val: s.count * s.price, comm: false }));
+    rows.push({ label: 'Comisión recurrente (' + commPct + '%)', val: commAnnual, comm: true });
+
+    document.getElementById('bk-wrap').innerHTML =
+      rows.map(r => {
+        const pct = total > 0 ? Math.round(r.val / total * 100) : 0;
+        return `<div class="bk-row">
+          <span>${r.label}</span>
+          <div class="bk-right">
+            <div class="bk-bar"><div class="bk-fill${r.comm?' comm':''}" style="width:${pct}%"></div></div>
+            <span class="bk-amt">${fmt(r.val)}</span>
+          </div>
+        </div>`;
+      }).join('') +
+      `<div class="bk-row total"><span>Total anual</span><div class="bk-right"><span class="bk-amt">${fmt(total)}</span></div></div>`;
+
+    document.getElementById('tier-wrap').innerHTML =
+      `<span class="tier-badge ${tierClass}">${tier}</span>
+       <span class="tier-info">MRR: ${fmt(mrr)}/mes &nbsp;·&nbsp; Comisión: ${commPct}% &nbsp;·&nbsp; Liquidación trimestral</span>`;
+  }
+
+  renderSvcs();
+  calc();
+</script>
+</body>
+</html>
